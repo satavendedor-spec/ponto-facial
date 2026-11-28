@@ -3,247 +3,419 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ponto Facial - Registro de Ponto</title>
+  <title>Ponto Digital Pro - Gestão e Folha</title>
   <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
     body {
       margin: 0;
-      padding: 16px;
-      background: #f3f4f6;
-      color: #111827;
+      padding: 12px;
+      background: #f1f5f9;
+      color: #0f172a;
     }
     .container {
-      max-width: 520px;
+      max-width: 600px;
       margin: 0 auto;
       background: #ffffff;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
     }
-    h1 { margin: 0 0 6px; font-size: 22px; }
-    .sub { margin: 0 0 16px; color: #4b5563; font-size: 14px; }
-    label { display: block; font-weight: bold; margin: 12px 0 6px; font-size: 14px; }
+    h1 { margin: 0 0 4px; font-size: 22px; color: #0f172a; }
+    .sub { margin: 0 0 16px; color: #64748b; font-size: 13px; }
+    
+    /* Abas de Navegação */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 8px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #475569;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: 13px; color: #334155; }
     input, select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 15px;
+      background: #fff;
     }
     .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    button {
-      padding: 11px 14px;
+    button.action-btn {
+      padding: 12px 14px;
       border: none;
       border-radius: 8px;
       font-size: 14px;
-      font-weight: bold;
+      font-weight: 600;
       cursor: pointer;
     }
     .btn-azul { background: #2563eb; color: #fff; flex: 1; }
-    .btn-verde { background: #16a34a; color: #fff; width: 100%; margin-top: 14px; }
-    .btn-cinza { background: #e5e7eb; color: #111827; }
+    .btn-verde { background: #16a34a; color: #fff; width: 100%; margin-top: 14px; font-size: 15px; }
+    .btn-cinza { background: #e2e8f0; color: #1e293b; }
+    .btn-vermelho { background: #fee2e2; color: #b91c1c; }
+
     video, canvas, img.foto-preview {
       width: 100%;
       max-height: 260px;
       object-fit: cover;
       border-radius: 10px;
       margin-top: 10px;
-      background: #111827;
+      background: #0f172a;
     }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
+    
     .box-info {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 10px 12px;
       margin-top: 10px;
       font-size: 13px;
-      word-break: break-word;
+      color: #334155;
     }
     .status {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: 13px;
       background: #eff6ff;
-      color: #1e40af;
+      color: #1d4ed8;
+      font-weight: 500;
     }
-    .registro {
-      border: 1px solid #e5e7eb;
+
+    /* Cards de Resumo Gerencial */
+    .resumo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .resumo-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 10px;
-      margin-top: 10px;
+      padding: 12px;
+    }
+    .resumo-card span { font-size: 12px; color: #64748b; display: block; }
+    .resumo-card strong { font-size: 18px; color: #0f172a; display: block; margin-top: 4px; }
+    .resumo-card.destaque { background: #f0fdf4; border-color: #bbf7d0; }
+    .resumo-card.destaque strong { color: #15803d; }
+
+    /* Lista de Registros Detalhados */
+    .card-dia {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .card-dia-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .badge-valor {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .batida-item {
       display: flex;
       gap: 10px;
       align-items: center;
-      background: #fafafa;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 13px;
     }
-    .registro img {
-      width: 64px;
-      height: 64px;
+    .batida-item:last-child { border-bottom: none; }
+    .batida-item img {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
       object-fit: cover;
-      border-radius: 8px;
       flex-shrink: 0;
     }
-    .registro-dados { font-size: 13px; line-height: 1.4; }
+    .mapa-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* Lista de Colaboradores */
+    .colab-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-top: 8px;
+      background: #f8fafc;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Registro de Ponto</h1>
-    <p class="sub">Selfie + Localização GPS (até 20 colaboradores)</p>
+    <h1>Ponto Digital Pro</h1>
+    <p class="sub">Controle de jornada, geolocalização e cálculo de pagamentos</p>
 
-    <label for="nome">Nome do colaborador</label>
-    <input id="nome" type="text" placeholder="Ex.: João Silva" />
-
-    <label for="tipo">Tipo de marcação</label>
-    <select id="tipo">
-      <option value="Entrada">Entrada</option>
-      <option value="Saída para intervalo">Saída para intervalo</option>
-      <option value="Volta do intervalo">Volta do intervalo</option>
-      <option value="Saída">Saída</option>
-    </select>
-
-    <div class="row">
-      <button id="btnAbrirCamera" type="button" class="btn-azul">1. Abrir câmera frontal</button>
-      <button id="btnCapturarFoto" type="button" class="btn-cinza" disabled>2. Capturar selfie</button>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="mudarAba('aba-ponto', this)">1. Bater Ponto</button>
+      <button class="tab-btn" onclick="mudarAba('aba-relatorio', this)">2. Relatório & Pagamentos</button>
+      <button class="tab-btn" onclick="mudarAba('aba-equipe', this)">3. Equipe (R$/h)</button>
     </div>
 
-    <video id="video" class="hidden" autoplay playsinline muted></video>
-    <canvas id="canvas" class="hidden"></canvas>
-    <img id="fotoPreview" class="foto-preview hidden" alt="Prévia da selfie" />
+    <!-- ABA 1: BATER PONTO -->
+    <div id="aba-ponto" class="tab-content active">
+      <label for="selectColab">Selecione o colaborador</label>
+      <select id="selectColab">
+        <option value="">-- Escolha na lista --</option>
+      </select>
+      <p id="avisoSemColab" class="sub" style="color: #dc2626; margin-top: 6px; display: none;">
+        Nenhum colaborador cadastrado. Vá na aba "3. Equipe (R$/h)" para cadastrar primeiro.
+      </p>
 
-    <div class="row">
-      <button id="btnGPS" type="button" class="btn-azul">3. Capturar localização (GPS)</button>
+      <label for="tipo">Tipo de marcação</label>
+      <select id="tipo">
+        <option value="Entrada">Entrada</option>
+        <option value="Saída Intervalo">Saída para intervalo</option>
+        <option value="Volta Intervalo">Volta do intervalo</option>
+        <option value="Saída">Saída (Fim do expediente)</option>
+      </select>
+
+      <div class="row">
+        <button id="btnAbrirCamera" type="button" class="action-btn btn-azul">1. Abrir câmera</button>
+        <button id="btnCapturarFoto" type="button" class="action-btn btn-cinza" disabled>2. Tirar selfie</button>
+      </div>
+
+      <video id="video" class="hidden" autoplay playsinline muted></video>
+      <canvas id="canvas" class="hidden"></canvas>
+      <img id="fotoPreview" class="foto-preview hidden" alt="Prévia da selfie" />
+
+      <div class="row">
+        <button id="btnGPS" type="button" class="action-btn btn-azul">3. Capturar localização (GPS)</button>
+      </div>
+      <div id="gpsInfo" class="box-info">Localização ainda não capturada.</div>
+
+      <button id="btnSalvar" type="button" class="action-btn btn-verde">Confirmar e Registrar Ponto</button>
+      <div id="status" class="status">Selecione o colaborador, tire a selfie e capture o GPS.</div>
     </div>
-    <div id="gpsInfo" class="box-info">Localização ainda não capturada.</div>
 
-    <button id="btnSalvar" type="button" class="btn-verde">Confirmar e bater ponto</button>
+    <!-- ABA 2: RELATÓRIO E PAGAMENTOS -->
+    <div id="aba-relatorio" class="tab-content">
+      <div class="resumo-grid">
+        <div class="resumo-card">
+          <span>Total Horas Apuradas</span>
+          <strong id="resumoHoras">0h 00m</strong>
+        </div>
+        <div class="resumo-card destaque">
+          <span>Total a Pagar (R$)</span>
+          <strong id="resumoValor">R$ 0,00</strong>
+        </div>
+      </div>
 
-    <div id="status" class="status">Pronto para iniciar. Permita câmera e GPS quando solicitado.</div>
+      <div class="row" style="margin-bottom: 14px;">
+        <button id="btnCSV" type="button" class="action-btn btn-azul">Baixar Planilha (CSV)</button>
+        <button id="btnLimparRegistros" type="button" class="action-btn btn-vermelho">Limpar Tudo</button>
+      </div>
 
-    <hr style="margin: 20px 0; border: none; border-top: 1px solid #e5e7eb;" />
-
-    <div class="row" style="justify-content: space-between; align-items: center;">
-      <strong style="font-size: 16px;">Registros salvos (<span id="totalRegistros">0</span>)</strong>
-      <button id="btnCSV" type="button" class="btn-cinza">Exportar CSV</button>
+      <div id="listaRelatorio"></div>
     </div>
 
-    <div id="listaRegistros"></div>
+    <!-- ABA 3: CADASTRO DE EQUIPE E VALOR HORA -->
+    <div id="aba-equipe" class="tab-content">
+      <p class="sub">Cadastre os colaboradores e o valor pago por hora trabalhada para o cálculo automático.</p>
+      
+      <label for="cadNome">Nome completo</label>
+      <input id="cadNome" type="text" placeholder="Ex.: Maria Oliveira" />
+
+      <label for="cadCargo">Cargo / Função</label>
+      <input id="cadCargo" type="text" placeholder="Ex.: Atendente / Motoboy / Cozinha" />
+
+      <label for="cadValorHora">Valor da hora trabalhada (R$)</label>
+      <input id="cadValorHora" type="number" step="0.01" min="0" placeholder="Ex.: 12.50" />
+
+      <button id="btnAddColab" type="button" class="action-btn btn-verde">Salvar Colaborador</button>
+
+      <hr style="margin: 18px 0; border: none; border-top: 1px solid #e2e8f0;" />
+      <strong style="font-size: 14px;">Colaboradores Cadastrados</strong>
+      <div id="listaColabs"></div>
+    </div>
   </div>
 
   <script>
-    const CHAVE_STORAGE = "ponto_facial_registros_v1";
+    const KEY_COLABS = "ponto_pro_colabs_v2";
+    const KEY_REGISTROS = "ponto_pro_registros_v2";
+
     let streamAtual = null;
     let fotoDataUrl = "";
     let gpsDados = null;
 
-    const elNome = document.getElementById("nome");
-    const elTipo = document.getElementById("tipo");
-    const elVideo = document.getElementById("video");
-    const elCanvas = document.getElementById("canvas");
-    const elFotoPreview = document.getElementById("fotoPreview");
-    const elGpsInfo = document.getElementById("gpsInfo");
-    const elStatus = document.getElementById("status");
-    const elLista = document.getElementById("listaRegistros");
-    const elTotal = document.getElementById("totalRegistros");
+    // Navegação entre abas
+    function mudarAba(idAba, btn) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(idAba).classList.add("active");
+      btn.classList.add("active");
 
-    const btnAbrirCamera = document.getElementById("btnAbrirCamera");
-    const btnCapturarFoto = document.getElementById("btnCapturarFoto");
-    const btnGPS = document.getElementById("btnGPS");
-    const btnSalvar = document.getElementById("btnSalvar");
-    const btnCSV = document.getElementById("btnCSV");
-
-    function setStatus(texto) {
-      elStatus.textContent = texto;
+      if (idAba === "aba-relatorio") renderizarRelatorio();
+      if (idAba === "aba-equipe") renderizarEquipe();
+      if (idAba === "aba-ponto") atualizarSelectColabs();
     }
 
-    function carregarRegistros() {
-      try {
-        return JSON.parse(localStorage.getItem(CHAVE_STORAGE) || "[]");
-      } catch {
-        return [];
-      }
+    // Storage Helpers
+    const getColabs = () => JSON.parse(localStorage.getItem(KEY_COLABS) || "[]");
+    const saveColabs = (lista) => localStorage.setItem(KEY_COLABS, JSON.stringify(lista));
+    const getRegistros = () => JSON.parse(localStorage.getItem(KEY_REGISTROS) || "[]");
+    const saveRegistros = (lista) => localStorage.setItem(KEY_REGISTROS, JSON.stringify(lista));
+
+    const formatarMoeda = (valor) => valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const formatarHoras = (horasDecimais) => {
+      const totalMin = Math.round(horasDecimais * 60);
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      return `${h}h ${String(m).padStart(2, "0")}m`;
+    };
+
+    // --- GESTÃO DE EQUIPE ---
+    function atualizarSelectColabs() {
+      const colabs = getColabs();
+      const select = document.getElementById("selectColab");
+      const aviso = document.getElementById("avisoSemColab");
+      
+      select.innerHTML = '<option value="">-- Escolha na lista --</option>';
+      colabs.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = `${c.nome} (${c.cargo} - ${formatarMoeda(c.valorHora)}/h)`;
+        select.appendChild(opt);
+      });
+
+      aviso.style.display = colabs.length === 0 ? "block" : "none";
     }
 
-    function salvarRegistrosStorage(lista) {
-      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(lista));
-    }
+    function renderizarEquipe() {
+      const colabs = getColabs();
+      const container = document.getElementById("listaColabs");
+      container.innerHTML = "";
 
-    function renderizarLista() {
-      const registros = carregarRegistros();
-      elTotal.textContent = registros.length;
-      elLista.innerHTML = "";
-
-      if (registros.length === 0) {
-        elLista.innerHTML = '<p class="sub" style="margin-top:10px;">Nenhuma marcação salva neste aparelho ainda.</p>';
+      if (colabs.length === 0) {
+        container.innerHTML = '<p class="sub" style="margin-top:8px;">Nenhum colaborador cadastrado ainda.</p>';
         return;
       }
 
-      registros.slice().reverse().forEach((item) => {
+      colabs.forEach(c => {
         const div = document.createElement("div");
-        div.className = "registro";
+        div.className = "colab-item";
         div.innerHTML = `
-          <img src="${item.foto}" alt="Selfie de ${item.nome}" />
-          <div class="registro-dados">
-            <strong>${item.nome}</strong> — ${item.tipo}<br/>
-            <span>${item.dataHora}</span><br/>
-            <span>GPS: ${item.lat}, ${item.lng} (±${item.precisao}m)</span>
+          <div>
+            <strong>${c.nome}</strong><br/>
+            <span style="font-size:12px; color:#64748b;">${c.cargo} • <b>${formatarMoeda(c.valorHora)}/hora</b></span>
           </div>
+          <button type="button" class="action-btn btn-vermelho" style="padding:6px 10px; font-size:12px;" onclick="removerColab('${c.id}')">Excluir</button>
         `;
-        elLista.appendChild(div);
+        container.appendChild(div);
       });
     }
 
-    btnAbrirCamera.addEventListener("click", async () => {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setStatus("Este navegador não suporta acesso à câmera.");
+    document.getElementById("btnAddColab").addEventListener("click", () => {
+      const nome = document.getElementById("cadNome").value.trim();
+      const cargo = document.getElementById("cadCargo").value.trim() || "Colaborador";
+      const valorHora = parseFloat(document.getElementById("cadValorHora").value);
+
+      if (!nome || isNaN(valorHora) || valorHora <= 0) {
+        alert("Preencha o nome e um valor por hora válido (ex: 12.50).");
         return;
       }
+
+      const colabs = getColabs();
+      colabs.push({ id: Date.now().toString(), nome, cargo, valorHora });
+      saveColabs(colabs);
+
+      document.getElementById("cadNome").value = "";
+      document.getElementById("cadCargo").value = "";
+      document.getElementById("cadValorHora").value = "";
+      renderizarEquipe();
+      atualizarSelectColabs();
+      alert("Colaborador cadastrado com sucesso!");
+    });
+
+    window.removerColab = (id) => {
+      if (!confirm("Remover este colaborador da lista? Os pontos já batidos continuam salvos.")) return;
+      const colabs = getColabs().filter(c => c.id !== id);
+      saveColabs(colabs);
+      renderizarEquipe();
+      atualizarSelectColabs();
+    };
+
+    // --- CÂMERA E GPS ---
+    const setStatus = (msg) => document.getElementById("status").textContent = msg;
+
+    document.getElementById("btnAbrirCamera").addEventListener("click", async () => {
       try {
-        if (streamAtual) {
-          streamAtual.getTracks().forEach((t) => t.stop());
-        }
-        streamAtual = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "user" },
-          audio: false
-        });
-        elVideo.srcObject = streamAtual;
-        elVideo.classList.remove("hidden");
-        elFotoPreview.classList.add("hidden");
-        btnCapturarFoto.disabled = false;
-        setStatus("Câmera frontal aberta. Enquadre o rosto e toque em '2. Capturar selfie'.");
+        if (streamAtual) streamAtual.getTracks().forEach(t => t.stop());
+        streamAtual = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+        const video = document.getElementById("video");
+        video.srcObject = streamAtual;
+        video.classList.remove("hidden");
+        document.getElementById("fotoPreview").classList.add("hidden");
+        document.getElementById("btnCapturarFoto").disabled = false;
+        setStatus("Câmera ativa. Enquadre o rosto e toque em '2. Tirar selfie'.");
       } catch (err) {
-        setStatus("Não foi possível abrir a câmera: " + err.message);
+        setStatus("Erro ao acessar câmera: " + err.message);
       }
     });
 
-    btnCapturarFoto.addEventListener("click", () => {
+    document.getElementById("btnCapturarFoto").addEventListener("click", () => {
       if (!streamAtual) return;
-      const largura = elVideo.videoWidth || 480;
-      const altura = elVideo.videoHeight || 360;
-      elCanvas.width = largura;
-      elCanvas.height = altura;
-      const ctx = elCanvas.getContext("2d");
-      ctx.drawImage(elVideo, 0, 0, largura, altura);
-      fotoDataUrl = elCanvas.toDataURL("image/jpeg", 0.75);
+      const video = document.getElementById("video");
+      const canvas = document.getElementById("canvas");
+      canvas.width = video.videoWidth || 480;
+      canvas.height = video.videoHeight || 360;
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+      fotoDataUrl = canvas.toDataURL("image/jpeg", 0.7);
 
-      elFotoPreview.src = fotoDataUrl;
-      elFotoPreview.classList.remove("hidden");
-      elVideo.classList.add("hidden");
+      const preview = document.getElementById("fotoPreview");
+      preview.src = fotoDataUrl;
+      preview.classList.remove("hidden");
+      video.classList.add("hidden");
 
-      streamAtual.getTracks().forEach((t) => t.stop());
+      streamAtual.getTracks().forEach(t => t.stop());
       streamAtual = null;
-      btnCapturarFoto.disabled = true;
-      setStatus("Selfie capturada com sucesso.");
+      document.getElementById("btnCapturarFoto").disabled = true;
+      setStatus("Selfie capturada!");
     });
 
-    btnGPS.addEventListener("click", () => {
-      if (!navigator.geolocation) {
-        setStatus("Este navegador não suporta geolocalização.");
-        return;
-      }
-      elGpsInfo.textContent = "Obtendo localização GPS...";
+    document.getElementById("btnGPS").addEventListener("click", () => {
+      const gpsInfo = document.getElementById("gpsInfo");
+      gpsInfo.textContent = "Buscando satélites GPS...";
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           gpsDados = {
@@ -251,83 +423,225 @@
             lng: pos.coords.longitude.toFixed(6),
             precisao: Math.round(pos.coords.accuracy)
           };
-          elGpsInfo.innerHTML = `
-            <strong>Latitude:</strong> ${gpsDados.lat}<br/>
-            <strong>Longitude:</strong> ${gpsDados.lng}<br/>
-            <strong>Precisão aproximada:</strong> ±${gpsDados.precisao} metros
-          `;
-          setStatus("Localização GPS capturada.");
+          gpsInfo.innerHTML = `✅ Localização capturada: <b>${gpsDados.lat}, ${gpsDados.lng}</b> (Precisão: ±${gpsDados.precisao}m)`;
+          setStatus("GPS pronto!");
         },
         (err) => {
-          elGpsInfo.textContent = "Falha ao obter GPS: " + err.message;
-          setStatus("Verifique se a permissão de localização está ativada.");
+          gpsInfo.textContent = "Erro no GPS: " + err.message;
+          setStatus("Ative a localização do celular e tente novamente.");
         },
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
       );
     });
 
-    btnSalvar.addEventListener("click", () => {
-      const nome = elNome.value.trim();
-      if (!nome) {
-        setStatus("Digite o nome do colaborador antes de confirmar.");
-        return;
-      }
-      if (!fotoDataUrl) {
-        setStatus("Capture a selfie antes de bater o ponto.");
-        return;
-      }
-      if (!gpsDados) {
-        setStatus("Capture a localização GPS antes de bater o ponto.");
-        return;
-      }
+    // --- SALVAR REGISTRO ---
+    document.getElementById("btnSalvar").addEventListener("click", () => {
+      const colabId = document.getElementById("selectColab").value;
+      if (!colabId) return setStatus("Escolha um colaborador na lista.");
+      if (!fotoDataUrl) return setStatus("Tire a selfie antes de registrar.");
+      if (!gpsDados) return setStatus("Capture a localização GPS antes de registrar.");
 
+      const colab = getColabs().find(c => c.id === colabId);
       const agora = new Date();
-      const novoRegistro = {
-        nome,
-        tipo: elTipo.value,
-        dataHora: agora.toLocaleString("pt-BR"),
+      const dataStr = agora.toLocaleDateString("pt-BR"); // DD/MM/AAAA
+      const horaStr = agora.toLocaleTimeString("pt-BR"); // HH:MM:SS
+
+      const registro = {
+        id: Date.now().toString(),
+        colabId: colab.id,
+        nome: colab.nome,
+        cargo: colab.cargo,
+        valorHora: colab.valorHora,
+        tipo: document.getElementById("tipo").value,
+        data: dataStr,
+        hora: horaStr,
+        timestamp: agora.getTime(),
         lat: gpsDados.lat,
         lng: gpsDados.lng,
         precisao: gpsDados.precisao,
         foto: fotoDataUrl
       };
 
-      const lista = carregarRegistros();
-      lista.push(novoRegistro);
-      salvarRegistrosStorage(lista);
-      renderizarLista();
+      const lista = getRegistros();
+      lista.push(registro);
+      saveRegistros(lista);
 
+      // Resetar formulário
       fotoDataUrl = "";
       gpsDados = null;
-      elFotoPreview.classList.add("hidden");
-      elGpsInfo.textContent = "Localização ainda não capturada.";
-      elNome.value = "";
-      setStatus(`Ponto de ${novoRegistro.nome} (${novoRegistro.tipo}) salvo!`);
+      document.getElementById("fotoPreview").classList.add("hidden");
+      document.getElementById("gpsInfo").textContent = "Localização ainda não capturada.";
+      setStatus(`✅ Ponto de ${colab.nome} (${registro.tipo}) registrado às ${horaStr}!`);
     });
 
-    btnCSV.addEventListener("click", () => {
-      const registros = carregarRegistros();
-      if (registros.length === 0) {
-        setStatus("Não há registros para exportar.");
+    // --- CÁLCULO DE HORAS E VALORES POR DIA / COLABORADOR ---
+    function calcularJornadas() {
+      const registros = getRegistros().sort((a, b) => a.timestamp - b.timestamp);
+      const grupos = {};
+
+      // Agrupa por Colaborador + Data
+      registros.forEach(r => {
+        const chave = `${r.nome}__${r.data}`;
+        if (!grupos[chave]) {
+          grupos[chave] = {
+            nome: r.nome,
+            cargo: r.cargo,
+            valorHora: r.valorHora,
+            data: r.data,
+            batidas: [],
+            horasTrabalhadas: 0,
+            valorPagar: 0
+          };
+        }
+        grupos[chave].batidas.push(r);
+      });
+
+      let totalGeralHoras = 0;
+      let totalGeralValor = 0;
+
+      // Calcula tempo trabalhado em cada grupo (pares de entrada/volta -> saída intervalo/saída)
+      Object.values(grupos).forEach(g => {
+        let msTrabalhados = 0;
+        let inicioTurno = null;
+
+        g.batidas.forEach(b => {
+          if (b.tipo === "Entrada" || b.tipo === "Volta Intervalo") {
+            inicioTurno = b.timestamp;
+          } else if ((b.tipo === "Saída Intervalo" || b.tipo === "Saída") && inicioTurno !== null) {
+            msTrabalhados += (b.timestamp - inicioTurno);
+            inicioTurno = null;
+          }
+        });
+
+        g.horasTrabalhadas = msTrabalhados / (1000 * 60 * 60);
+        g.valorPagar = g.horasTrabalhadas * g.valorHora;
+
+        totalGeralHoras += g.horasTrabalhadas;
+        totalGeralValor += g.valorPagar;
+      });
+
+      return {
+        grupos: Object.values(grupos).reverse(),
+        totalGeralHoras,
+        totalGeralValor
+      };
+    }
+
+    function renderizarRelatorio() {
+      const { grupos, totalGeralHoras, totalGeralValor } = calcularJornadas();
+      document.getElementById("resumoHoras").textContent = formatarHoras(totalGeralHoras);
+      document.getElementById("resumoValor").textContent = formatarMoeda(totalGeralValor);
+
+      const container = document.getElementById("listaRelatorio");
+      container.innerHTML = "";
+
+      if (grupos.length === 0) {
+        container.innerHTML = '<p class="sub">Nenhum registro de ponto encontrado ainda.</p>';
         return;
       }
-      const linhas = [
-        ["Nome", "Tipo", "DataHora", "Latitude", "Longitude", "PrecisaoMetros"].join(";")
-      ];
-      registros.forEach((r) => {
-        linhas.push([r.nome, r.tipo, r.dataHora, r.lat, r.lng, r.precisao].join(";"));
+
+      grupos.forEach(g => {
+        const card = document.createElement("div");
+        card.className = "card-dia";
+
+        const statusJornada = g.horasTrabalhadas > 0
+          ? `${formatarHoras(g.horasTrabalhadas)} • ${formatarMoeda(g.valorPagar)}`
+          : "Turno em aberto (aguardando saída)";
+
+        let batidasHtml = "";
+        g.batidas.forEach(b => {
+          const linkMapa = `https://www.google.com/maps?q=${b.lat},${b.lng}`;
+          batidasHtml += `
+            <div class="batida-item">
+              <img src="${b.foto}" alt="Selfie" />
+              <div style="flex:1;">
+                <strong>${b.tipo}</strong> às <b>${b.hora}</b><br/>
+                <span style="color:#64748b; font-size:12px;">GPS: ${b.lat}, ${b.lng} (±${b.precisao}m)</span> • 
+                <a class="mapa-link" href="${linkMapa}" target="_blank">Ver no Mapa ↗</a>
+              </div>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="card-dia-header">
+            <div>
+              <strong style="font-size:15px;">${g.nome}</strong> <span style="font-size:12px; color:#64748b;">(${g.cargo})</span><br/>
+              <span style="font-size:12px; color:#475569;">Data: <b>${g.data}</b> • Valor/h: ${formatarMoeda(g.valorHora)}</span>
+            </div>
+            <div class="badge-valor">${statusJornada}</div>
+          </div>
+          ${batidasHtml}
+        `;
+        container.appendChild(card);
       });
+    }
+
+    // --- EXPORTAR PLANILHA CSV DETALHADA ---
+    document.getElementById("btnCSV").addEventListener("click", () => {
+      const { grupos } = calcularJornadas();
+      if (grupos.length === 0) return alert("Não há registros para exportar.");
+
+      // Cabeçalho separado por vírgula (padrão universal do Google Sheets / Excel)
+      const linhas = [
+        [
+          "Data",
+          "Colaborador",
+          "Cargo",
+          "Valor_Hora_RS",
+          "Tipo_Marcacao",
+          "Horario",
+          "Horas_Trabalhadas_Dia",
+          "Valor_A_Pagar_Dia_RS",
+          "Latitude",
+          "Longitude",
+          "Precisao_Metros",
+          "Link_Google_Maps"
+        ].join(",")
+      ];
+
+      grupos.slice().reverse().forEach(g => {
+        const horasFmt = formatarHoras(g.horasTrabalhadas);
+        const valorFmt = g.valorPagar.toFixed(2);
+        const valorHoraFmt = g.valorHora.toFixed(2);
+
+        g.batidas.forEach((b, idx) => {
+          // Mostra o total de horas e valor a pagar na última batida do dia (ou em todas para facilitar filtro)
+          const linkMapa = `https://www.google.com/maps?q=${b.lat},${b.lng}`;
+          linhas.push([
+            `"${b.data}"`,
+            `"${b.nome}"`,
+            `"${b.cargo}"`,
+            valorHoraFmt,
+            `"${b.tipo}"`,
+            `"${b.hora}"`,
+            `"${horasFmt}"`,
+            valorFmt,
+            b.lat,
+            b.lng,
+            b.precisao,
+            `"${linkMapa}"`
+          ].join(","));
+        });
+      });
+
       const blob = new Blob(["\uFEFF" + linhas.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "registros-ponto.csv";
+      a.download = `folha-ponto-${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      setStatus("Arquivo CSV exportado.");
     });
 
-    renderizarLista();
+    document.getElementById("btnLimparRegistros").addEventListener("click", () => {
+      if (!confirm("Tem certeza que deseja apagar TODOS os registros de ponto deste aparelho? Faça o download da planilha CSV antes!")) return;
+      localStorage.removeItem(KEY_REGISTROS);
+      renderizarRelatorio();
+    });
+
+    // Inicialização
+    atualizarSelectColabs();
   </script>
 </body>
 </html>
